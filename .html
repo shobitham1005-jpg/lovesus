@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Amazing Ki My Puupy - Valentine's Surprise</title>
+    <style>
+        /* ALL YOUR EXISTING STYLES REMAIN EXACTLY THE SAME */
+        /* (Keep all your CSS as is - it's perfect!) */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        /* Floating hearts background */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.5);
+            animation: float 6s infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Music Player */
+        .music-player {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        .music-btn {
+            background: #ff3366;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: #ff1a4f;
+        }
+        
+        .music-info {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        /* Name Input Section */
+        .name-section {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px solid #ffe4e1;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.1);
+        }
+        
+        .name-section label {
+            font-size: 1.3em;
+            color: #ff3366;
+            font-family: 'Dancing Script', cursive;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .name-input {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            border: 2px solid #ffb6c1;
+            border-radius: 50px;
+            width: 80%;
+            max-width: 300px;
+            margin: 10px 0;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .name-input:focus {
+            outline: none;
+            border-color: #ff3366;
+            box-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+        }
+        
+        .save-name-btn {
+            background: #ff3366;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .save-name-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+        
+        /* Romantic header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2em;
+            color: #ff3366;
+            text-shadow: 2px 2px 4px rgba(255, 51, 102, 0.3);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #ff69b4;
+            margin-top: -5px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Quote section */
+        .quote-section {
+            background: linear-gradient(45deg, #ffe6e6, #ffd9e6);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4em;
+            color: #ff3366;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.2);
+            border: 2px solid white;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Question container */
+        .question-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .question-text {
+            font-size: 1.3em;
+            color: #444;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+        
+        .btn-yes:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+        }
+        
+        .btn-no {
+            background: #f0f0f0;
+            color: #666;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-no:hover:not(:disabled) {
+            background: #e0e0e0;
+            transform: translateY(-3px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .btn-next {
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            margin-top: 20px;
+        }
+        
+        /* Progress bar */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        /* Question counter */
+        .question-counter {
+            text-align: center;
+            color: #888;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        /* Response message */
+        .response-message {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            min-height: 100px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .response-message.show {
+            display: flex;
+        }
+        
+        .response-message.success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+        
+        .response-message.info {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #ffc107;
+        }
+        
+        /* Next button container */
+        .next-button-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        /* Romance score */
+        .romance-score {
+            text-align: center;
+            font-size: 1.5em;
+            color: #ff3366;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        /* Message container */
+        .message-container {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #fff5f5, #ffe6f0);
+            margin: 20px 0;
+        }
+        
+        .message {
+            font-size: 1.3em;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .message.romantic {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #ff3366;
+        }
+        
+        /* Song suggestion */
+        .song-suggestion {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2em;
+            color: #ff3366;
+            border: 2px dashed #ffb6c1;
+        }
+        
+        /* Photo collage section */
+        .photo-collage-section {
+            background: #fff9f9;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0 20px 0;
+            border: 2px solid #ffd9e6;
+        }
+        
+        .photo-collage-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #ff3366;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .photo-upload-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+            width: 100%;
+        }
+        
+        .photo-preview-item {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            position: relative;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        }
+        
+        .photo-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .photo-preview-item .placeholder-icon {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            color: white;
+        }
+        
+        .photo-label {
+            background: #ff3366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px 0;
+            border: none;
+        }
+        
+        .photo-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+        
+        .hidden-input {
+            display: none;
+        }
+        
+        /* Final collage display */
+        .final-collage {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .collage-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+        }
+        
+        .collage-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .collage-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+        }
+        
+        /* Surprise photo area - REPLACED with text-only version */
+        .surprise-photo-area {
+            text-align: center;
+            margin: 30px 0 20px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fce4e4, #ffd9e6);
+            border-radius: 30px;
+            border: 3px solid gold;
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+        .surprise-photo-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2em;
+            color: #c71585;
+            margin-bottom: 20px;
+        }
+        .surprise-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            color: #d43f6b;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            line-height: 1.3;
+        }
+        .surprise-message span {
+            display: block;
+            font-size: 1.2em;
+            color: #b03060;
+            margin-top: 15px;
+        }
+        
+        /* Gift box */
+        .gift-box {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            background: #fff9f9;
+        }
+        
+        .gift-btn {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #ffd700, #ffa500);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .gift-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        .gift-content {
+            margin-top: 20px;
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            display: none;
+            border: 2px solid #ffb6c1;
+        }
+        
+        .gift-content.show {
+            display: block;
+            animation: giftReveal 1.5s ease;
+        }
+        
+        @keyframes giftReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Heart beat animation */
+        .heart-beat {
+            text-align: center;
+            font-size: 3em;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        /* Hide elements */
+        .hidden {
+            display: none;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+            
+            .music-player {
+                top: 10px;
+                right: 10px;
+                padding: 10px 15px;
+            }
+            
+            .photo-upload-grid,
+            .final-collage {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .surprise-message {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="playPauseBtn" onclick="toggleMusic()">⏸️</button>
+        <div class="music-info">
+            <div id="musicStatus">Playing...</div>
+            <div style="font-size: 0.8em;">Your Special Song</div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="app">
+        <!-- Name Section -->
+        <div class="name-section">
+            <label>💕 My husband's name 💕</label>
+            <div>
+                <input type="text" id="husbandName" class="name-input" placeholder="Enter his name..." value="Ki My Puupy" oninput="updateNameDirectly()">
+                <button class="save-name-btn" onclick="saveNameAndContinue()">Continue 💕</button>
+            </div>
+            <p style="color: #ff3366; margin-top: 10px; font-size: 0.9em;">✨ Click Continue to start the fun! ✨</p>
+        </div>
+
+        <div class="header">
+            <h1>💖 For My Amazing Husband 💖</h1>
+            <h2 id="personalizedHeader">Ki My Puupy</h2>
+            <p>Let's find out if we're the perfect match...</p>
+        </div>
+
+        <div class="heart-beat" id="heartAnimation">
+            ❤️ ❤️ ❤️
+        </div>
+
+        <div class="quote-section" id="quoteSection">
+            <span id="randomQuote">Loading romantic thoughts...</span>
+        </div>
+
+        <!-- Main Question -->
+        <div class="question-container" id="mainQuestion">
+            <div class="question-text" id="mainQuestionText">
+                Will you be my Valentine, <span id="husbandNameDisplay">Ki My Puupy</span>?
+            </div>
+            <div class="buttons">
+                <button class="btn btn-yes" onclick="handleMainAnswer('yes')">YES! 💝</button>
+                <button class="btn btn-no" onclick="handleMainAnswer('no')">No 😢</button>
+            </div>
+            <div id="mainResponse" class="response-message"></div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Questions Section -->
+        <div id="questionsSection" style="display: none;">
+            <div class="question-counter" id="questionCounter"></div>
+            <div class="question-container">
+                <div class="question-text" id="currentQuestion"></div>
+                <div class="buttons">
+                    <button class="btn btn-yes" id="yesQuestionBtn" onclick="answerQuestion('yes')">Yes 💕</button>
+                    <button class="btn btn-no" id="noQuestionBtn" onclick="answerQuestion('no')">No 😊</button>
+                </div>
+                <div id="questionResponse" class="response-message"></div>
+                <div class="next-button-container" id="nextButtonContainer" style="display: none;">
+                    <button class="btn btn-next" onclick="goToNextQuestion()">Next Question ➡️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Romance Score -->
+        <div class="romance-score" id="romanceScore" style="display: none;"></div>
+
+        <!-- Message Container -->
+        <div class="message-container" id="messageContainer" style="display: none;">
+            <div class="message romantic" id="romanticMessage"></div>
+            <div class="message" id="personalMessage"></div>
+        </div>
+
+        <!-- Song Suggestion -->
+        <div class="song-suggestion" id="songSuggestion" style="display: none;"></div>
+
+        <!-- FINAL REVEAL SECTION -->
+        <div id="finalRevealSection" style="display: none;">
+            
+            <!-- 6-photo collage area -->
+            <div class="photo-collage-section">
+                <div class="photo-collage-title">📸 Add Our Beautiful Memories 📸</div>
+                <div class="photo-upload-grid" id="photoGrid">
+                    <div class="photo-preview-item" id="preview0" onclick="document.getElementById('photoInput0').click()">
+                        <div class="placeholder-icon" id="placeholder0">📷1</div>
+                        <img id="img0" style="display: none;" alt="Upload">
+                    </div>
+                    <div class="photo-preview-item" id="preview1" onclick="document.getElementById('photoInput1').click()">
+                        <div class="placeholder-icon" id="placeholder1">📷2</div>
+                        <img id="img1" style="display: none;" alt="Upload">
+                    </div>
+                    <div class="photo-preview-item" id="preview2" onclick="document.getElementById('photoInput2').click()">
+                        <div class="placeholder-icon" id="placeholder2">📷3</div>
+                        <img id="img2" style="display: none;" alt="Upload">
+                    </div>
+                    <div class="photo-preview-item" id="preview3" onclick="document.getElementById('photoInput3').click()">
+                        <div class="placeholder-icon" id="placeholder3">📷4</div>
+                        <img id="img3" style="display: none;" alt="Upload">
+                    </div>
+                    <div class="photo-preview-item" id="preview4" onclick="document.getElementById('photoInput4').click()">
+                        <div class="placeholder-icon" id="placeholder4">📷5</div>
+                        <img id="img4" style="display: none;" alt="Upload">
+                    </div>
+                    <div class="photo-preview-item" id="preview5" onclick="document.getElementById('photoInput5').click()">
+                        <div class="placeholder-icon" id="placeholder5">📷6</div>
+                        <img id="img5" style="display: none;" alt="Upload">
+                    </div>
+                </div>
+                
+                <input type="file" id="photoInput0" class="hidden-input" accept="image/*" onchange="previewImage(this, 0)">
+                <input type="file" id="photoInput1" class="hidden-input" accept="image/*" onchange="previewImage(this, 1)">
+                <input type="file" id="photoInput2" class="hidden-input" accept="image/*" onchange="previewImage(this, 2)">
+                <input type="file" id="photoInput3" class="hidden-input" accept="image/*" onchange="previewImage(this, 3)">
+                <input type="file" id="photoInput4" class="hidden-input" accept="image/*" onchange="previewImage(this, 4)">
+                <input type="file" id="photoInput5" class="hidden-input" accept="image/*" onchange="previewImage(this, 5)">
+                
+                <div style="text-align: center; margin: 15px 0 5px;">
+                    <span class="photo-label" onclick="alert('Click each frame to add a photo!')">✨ Click frames to add photos ✨</span>
+                </div>
+            </div>
+
+            <!-- Collage display -->
+            <div class="photo-collage-section">
+                <div class="photo-collage-title">💕 Our Beautiful Memories 💕</div>
+                <div class="final-collage" id="collageContainer">
+                    <div class="collage-item" id="collage0"><div class="collage-placeholder">❤️</div></div>
+                    <div class="collage-item" id="collage1"><div class="collage-placeholder">💖</div></div>
+                    <div class="collage-item" id="collage2"><div class="collage-placeholder">💝</div></div>
+                    <div class="collage-item" id="collage3"><div class="collage-placeholder">💕</div></div>
+                    <div class="collage-item" id="collage4"><div class="collage-placeholder">💗</div></div>
+                    <div class="collage-item" id="collage5"><div class="collage-placeholder">💓</div></div>
+                </div>
+            </div>
+
+            <!-- SURPRISE PHOTO ELEMENT - Now text-only to avoid SVG errors -->
+            <div class="surprise-photo-area">
+                <div class="surprise-photo-title">💝 My Surprise for You 💝</div>
+                <div class="surprise-message">
+                    I AM SO LUCKY<br>
+                    TO HAVE YOU
+                    <span>💖 Ki My Puupy 💖</span>
+                </div>
+                <p style="font-family:'Dancing Script'; font-size:1.8em; color:#b03060; margin-top:15px;">my forever Valentine</p>
+            </div>
+
+            <!-- Gift Box -->
+            <div class="gift-box">
+                <button class="gift-btn" onclick="openGift()">🎁 Open Your Valentine's Gift 🎁</button>
+                <div class="gift-content" id="giftContent">
+                    <h2 style="color: #ff3366; margin-bottom: 20px; font-family: 'Dancing Script', cursive; font-size: 2.5em;">💝 To My Amazing Husband 💝</h2>
+                    <div style="font-size: 4em; margin: 20px 0; animation: heartbeat 1.5s ease infinite;">❤️</div>
+                    <p style="font-size: 1.3em; margin-bottom: 15px; color: #444;" id="personalizedGiftMessage">My love, my heart, my everything...<br>Happy Valentine's Day, Ki My Puupy! 💕</p>
+                    <p style="font-style: italic; color: #ff3366; font-size: 1.2em; margin-top: 20px;">"I love you not only for what you are, but for what I am when I am with you."</p>
+                    <p style="margin-top: 30px; color: #666;" id="personalizedFooter">Happy Valentine's Day, Ki My Puupy! 💕</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer" id="footer">
+            💌 With all my love, your Valentine 💌
+        </div>
+    </div>
+
+    <script>
+        // Romantic quotes
+        const romanticQuotes = [
+            "You are the finest, loveliest, tenderest, and most beautiful person I have ever known.",
+            "In all the world, there is no heart for me like yours.",
+            "I saw that you were perfect, and so I loved you. Then I saw that you were not perfect and I loved you even more.",
+            "You know you're in love when you can't fall asleep because reality is finally better than your dreams.",
+            "I have died every day waiting for you. Darling, don't be afraid, I have loved you for a thousand years.",
+            "You are my today and all of my tomorrows.",
+            "Every love story is beautiful, but ours is my favorite.",
+            "To the world you may be one person, but to one person you are the world.",
+            "I love you more than there are stars in the sky and fish in the sea.",
+            "You're the peanut butter to my jelly, the moon to my night sky, the beat to my heart."
+        ];
+
+        // Questions
+        const questions = [
+            { text: "Do you believe in love at first sight?", reaction: "✨ Sparks fly when I think of you, {name}! ✨" },
+            { text: "Would you hold my hand under the moonlight?", reaction: "🌙 The moon would be jealous of our love, {name}! 🌙" },
+            { text: "Do you love cuddles on rainy days?", reaction: "☔ Nothing sounds more perfect than cuddling with you, {name}! ☔" },
+            { text: "Will you share your ice cream with me?", reaction: "🍦 Sweet things are better when shared with you, {name}! 🍦" },
+            { text: "Do you believe in forever?", reaction: "♾️ With you, {name}, forever doesn't seem long enough! ♾️" },
+            { text: "Would you dance with me in the kitchen while cooking?", reaction: "🍳 Our kitchen would be the happiest place on earth, {name}! 🍳" },
+            { text: "Do you like waking up to sweet messages?", reaction: "📱 Every morning, my first thought is of you, {name}! 📱" },
+            { text: "Will you be my partner in crime for life?", reaction: "🔫 Together, we can take on the world, {name}! 🔫" },
+            { text: "Do you believe in soulmates?", reaction: "💑 Two bodies, one soul - that's us, {name}! 💑" },
+            { text: "Would you go on adventures with me?", reaction: "🗺️ Every adventure is better with you by my side, {name}! 🗺️" }
+        ];
+
+        // App state
+        let currentState = 'main';
+        let currentQuestionIndex = 0;
+        let yesCount = 0;
+        let husbandName = "Ki My Puupy";
+        let isMusicPlaying = true;
+        let audio = document.getElementById('bgMusic');
+        let uploadedImages = [];
+
+        // Initialize
+        function initializeNames() {
+            document.getElementById('personalizedHeader').textContent = husbandName;
+            document.getElementById('husbandNameDisplay').textContent = husbandName;
+            document.getElementById('personalizedGiftMessage').innerHTML = `My love, my heart, my everything...<br>Happy Valentine's Day, ${husbandName}! 💕`;
+            document.getElementById('personalizedFooter').textContent = `Happy Valentine's Day, ${husbandName}! 💕`;
+        }
+        
+        // Call initialization
+        initializeNames();
+
+        // Update name as user types
+        function updateNameDirectly() {
+            const nameInput = document.getElementById('husbandName').value.trim();
+            if (nameInput !== '') {
+                husbandName = nameInput;
+                document.getElementById('personalizedHeader').textContent = husbandName;
+                document.getElementById('husbandNameDisplay').textContent = husbandName;
+                document.getElementById('personalizedGiftMessage').innerHTML = `My love, my heart, my everything...<br>Happy Valentine's Day, ${husbandName}! 💕`;
+                document.getElementById('personalizedFooter').textContent = `Happy Valentine's Day, ${husbandName}! 💕`;
+            }
+        }
+
+        // Save and continue
+        function saveNameAndContinue() {
+            updateNameDirectly();
+            alert(`Welcome ${husbandName}! Let's start our Valentine's journey! 💕`);
+        }
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['❤️', '💖', '💝', '💕', '💗'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Preview image function
+        function previewImage(input, index) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    document.getElementById(`placeholder${index}`).style.display = 'none';
+                    const img = document.getElementById(`img${index}`);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    uploadedImages[index] = e.target.result;
+                    updateCollage();
+                }
+                
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Update collage
+        function updateCollage() {
+            for (let i = 0; i < 6; i++) {
+                const collageItem = document.getElementById(`collage${i}`);
+                if (collageItem) {
+                    if (uploadedImages[i]) {
+                        collageItem.innerHTML = `<img src="${uploadedImages[i]}" alt="Memory ${i+1}">`;
+                    } else {
+                        const emojis = ['❤️', '💖', '💝', '💕', '💗', '💓'];
+                        collageItem.innerHTML = `<div class="collage-placeholder">${emojis[i]}</div>`;
+                    }
+                }
+            }
+        }
+
+        // Toggle music
+        function toggleMusic() {
+            const playBtn = document.getElementById('playPauseBtn');
+            const musicStatus = document.getElementById('musicStatus');
+            
+            if (isMusicPlaying) {
+                audio.pause();
+                playBtn.textContent = '▶️';
+                musicStatus.textContent = 'Paused';
+            } else {
+                audio.play().catch(e => {
+                    console.log("Audio play failed:", e);
+                    musicStatus.textContent = 'Click to play';
+                });
+                playBtn.textContent = '⏸️';
+                musicStatus.textContent = 'Playing...';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // Get random quote
+        function getRandomQuote() {
+            return romanticQuotes[Math.floor(Math.random() * romanticQuotes.length)];
+        }
+
+        // Update quote
+        function updateQuote() {
+            const quoteElement = document.getElementById('randomQuote');
+            quoteElement.style.opacity = '0';
+            setTimeout(() => {
+                quoteElement.textContent = getRandomQuote();
+                quoteElement.style.opacity = '1';
+            }, 500);
+        }
+
+        // Handle main answer
+        function handleMainAnswer(answer) {
+            const responseDiv = document.getElementById('mainResponse');
+            const mainQuestion = document.getElementById('mainQuestion');
+            
+            if (answer === 'yes') {
+                responseDiv.className = 'response-message success show';
+                responseDiv.innerHTML = `💖 <strong>YAY!</strong> You've made me the happiest wife, ${husbandName}! 💖`;
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML += '<br><br>✨ My heart is doing a happy dance! ✨';
+                }, 2000);
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML += '<br><br>💕 Let\'s get to know each other better... 💕';
+                }, 4000);
+                
+                setTimeout(() => {
+                    document.getElementById('heartAnimation').innerHTML = '💓 💗 💖 💘 💝';
+                    mainQuestion.style.display = 'none';
+                    startQuestions();
+                }, 6000);
+            } else {
+                responseDiv.className = 'response-message info show';
+                responseDiv.innerHTML = `❌ <strong>OH NO!</strong> Valentine's Day protocol breached, ${husbandName}! ❌`;
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML += '<br><br>💔 My heart is breaking... 💔';
+                }, 2000);
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML += '<br><br>⏰ <strong>3...</strong> ⏰';
+                }, 4000);
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML = responseDiv.innerHTML.replace('3...', '2...');
+                }, 5000);
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML = responseDiv.innerHTML.replace('2...', '1...');
+                }, 6000);
+                
+                setTimeout(() => {
+                    responseDiv.className = 'response-message success show';
+                    responseDiv.innerHTML = `😘 <strong>Just kidding, ${husbandName}!</strong> A heart like yours is worth fighting for! 😘`;
+                }, 7000);
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML += '<br><br>💝 Please reconsider? Let\'s try again, my love... 💝';
+                }, 9000);
+                
+                setTimeout(() => {
+                    responseDiv.innerHTML = '';
+                    responseDiv.className = 'response-message';
+                }, 12000);
+            }
+        }
+
+        // Start questions
+        function startQuestions() {
+            currentState = 'questions';
+            document.getElementById('questionsSection').style.display = 'block';
+            document.getElementById('progressBar').style.width = '0%';
+            showCurrentQuestion();
+        }
+
+        // Show current question
+        function showCurrentQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                document.getElementById('currentQuestion').textContent = questions[currentQuestionIndex].text.replace('{name}', husbandName);
+                document.getElementById('questionCounter').textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+                document.getElementById('questionResponse').classList.remove('show');
+                document.getElementById('nextButtonContainer').style.display = 'none';
+                document.getElementById('yesQuestionBtn').disabled = false;
+                document.getElementById('noQuestionBtn').disabled = false;
+            }
+        }
+
+        // Answer question
+        function answerQuestion(answer) {
+            const responseDiv = document.getElementById('questionResponse');
+            const yesBtn = document.getElementById('yesQuestionBtn');
+            const noBtn = document.getElementById('noQuestionBtn');
+            
+            yesBtn.disabled = true;
+            noBtn.disabled = true;
+            
+            if (answer === 'yes') {
+                yesCount++;
+                responseDiv.className = 'response-message success show';
+                responseDiv.innerHTML = `💕 <strong>${questions[currentQuestionIndex].reaction.replace('{name}', husbandName)}</strong> 💕`;
+            } else {
+                responseDiv.className = 'response-message info show';
+                responseDiv.innerHTML = `😊 <strong>No worries, ${husbandName}!</strong> Opposites attract, and you make my heart flutter anyway! 😊`;
+            }
+            
+            document.getElementById('nextButtonContainer').style.display = 'block';
+            
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Go to next question
+        function goToNextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                showCurrentQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Finish quiz
+        function finishQuiz() {
+            document.getElementById('questionsSection').style.display = 'none';
+            
+            const romanceLevel = (yesCount / questions.length) * 100;
+            const scoreDiv = document.getElementById('romanceScore');
+            scoreDiv.style.display = 'block';
+            scoreDiv.innerHTML = `💝 Your Romance Score: ${romanceLevel.toFixed(1)}% 💝`;
+            
+            const messageContainer = document.getElementById('messageContainer');
+            const romanticMessage = document.getElementById('romanticMessage');
+            const personalMessage = document.getElementById('personalMessage');
+            
+            messageContainer.style.display = 'block';
+            
+            if (romanceLevel >= 80) {
+                romanticMessage.innerHTML = '✨ <strong>PERFECT MATCH!</strong> ✨';
+                personalMessage.innerHTML = `We're destined to be together, ${husbandName}! Our love story is written in the stars! Every moment with you feels like a fairytale come true. You're my once-in-a-lifetime love! 💖`;
+            } else if (romanceLevel >= 50) {
+                romanticMessage.innerHTML = '💕 <strong>WONDERFUL CONNECTION!</strong> 💕';
+                personalMessage.innerHTML = `You're amazing, ${husbandName}! Together we can create something beautiful. Let's make this Valentine's Day the start of something magical. Our journey together will be unforgettable! 🌟`;
+            } else {
+                romanticMessage.innerHTML = '🌹 <strong>BEAUTIFUL BEGINNING!</strong> 🌹';
+                personalMessage.innerHTML = `Every great love story starts somewhere, ${husbandName}. With you, even our differences feel perfect. Let's explore this wonderful connection together! 💫`;
+            }
+            
+            const songDiv = document.getElementById('songSuggestion');
+            songDiv.innerHTML = `🎵 <strong>Today's Romantic Song Suggestion:</strong> Perfect by Ed Sheeran - Especially for you, ${husbandName}! 🎵`;
+            songDiv.style.display = 'block';
+            
+            // Show final section
+            document.getElementById('finalRevealSection').style.display = 'block';
+            updateCollage();
+        }
+
+        // Open gift
+        function openGift() {
+            const giftBtn = document.querySelector('.gift-btn');
+            const giftContent = document.getElementById('giftContent');
+            
+            giftBtn.style.display = 'none';
+            giftContent.classList.add('show');
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'absolute';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1000';
+                    heart.style.animation = 'float 2s forwards';
+                    heart.innerHTML = ['❤️', '💖', '💝', '💕', '💗'][Math.floor(Math.random() * 5)];
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 100);
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            createFloatingHearts();
+            updateQuote();
+            setInterval(updateQuote, 8000);
+            
+            // Attempt autoplay
+            audio.play().catch(e => {
+                console.log("Autoplay prevented");
+                document.getElementById('musicStatus').textContent = 'Click to play';
+                document.getElementById('playPauseBtn').textContent = '▶️';
+                isMusicPlaying = false;
+            });
+            
+            // Make sure name is set
+            initializeNames();
+        };
+    </script>
+</body>
+</html>
